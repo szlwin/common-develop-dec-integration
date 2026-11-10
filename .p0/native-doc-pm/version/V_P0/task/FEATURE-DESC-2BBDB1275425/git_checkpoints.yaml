@@ -1,4 +1,20 @@
 schema_version: 2
 target_id: "FEATURE-DESC-2BBDB1275425"
 version: "V_P0"
-checkpoints: []
+checkpoints:
+  -
+    checkpoint_id: "CP-V_P0-FEATURE-DESC-2BBDB1275425-COMPLETION-VERIFICATION-006"
+    phase: "completion_verification"
+    iteration_id: "ITER-FEATURE-DESC-2BBDB1275425-COMPLETION-VERIFICATION-006"
+    iteration_no: 6
+    stage_revision: "COMPLETION-VERIFICATION-AB-001@0f5288f6ad151119f9e423c8ef7e36c9e5087ba2"
+    stage_outcome_ref: "SO-FEATURE-DESC-2BBDB1275425-COMPLETION_VERIFICATION-I006"
+    branch: "codex/archive-p0-checkpoint"
+    base_commit: "be2b99baaf00816a4ecf8df51f7057017272ac7e"
+    changed_paths:
+      - ".p0/native-doc-pm/version/V_P0/task/FEATURE-DESC-2BBDB1275425/git_checkpoints.yaml"
+    content_digest: "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    commit_title: "chore(verification): complete FEATURE-DESC-2BBD… completion verification"
+    created_by_agent: "ProjectManagerAgent"
+    created_at: "2026-11-10T15:21:06Z"
+    supersedes_checkpoint_id: ""
