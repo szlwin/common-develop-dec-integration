@@ -1,5 +1,12 @@
 __pycache__/
 *.py[cod]
-.p0/
+# Track the native task checkpoint registry while ignoring other P0 runtime data.
+.p0/**
+!.p0/native-doc-pm/
+!.p0/native-doc-pm/version/
+!.p0/native-doc-pm/version/V_P0/
+!.p0/native-doc-pm/version/V_P0/task/
+!.p0/native-doc-pm/version/V_P0/task/FEATURE-DESC-2BBDB1275425/
+!.p0/native-doc-pm/version/V_P0/task/FEATURE-DESC-2BBDB1275425/git_checkpoints.yaml
 target/
 .DS_Store
