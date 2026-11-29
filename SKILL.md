@@ -19,6 +19,8 @@ description: 将 common-develop-opt、dec-design 与 dec-implementation 结合�
 
 固定路由入口是 `scripts/integration_router.py`，不要求把本集成 Skill 安装到任一 Provider 内：
 
+路由 CLI 的稳定参数是 `--stage`、`--output`、`--opt-root`、`--task-dir`、`--dec-root`、`--design`、`--design-approval`、`--binding`、`--project-root`、`--render-html` 和 `--require-complete`；以脚本 `--help` 为最终参数来源。
+
 | 阶段 | Provider | 必要输入 | 主要结果 |
 | --- | --- | --- | --- |
 | `workflow` | `common-develop-opt` | Skill 根目录、原生 task 目录 | 只读 task 校验和事件查询；不伪造生命周期批准 |
@@ -37,11 +39,13 @@ description: 将 common-develop-opt、dec-design 与 dec-implementation 结合�
 | 历史 DEC-only 单源任务 | 仅当 native Design 实际审查的是 DEC YAML 时，使用 `--gate`、`--native-opt-root`、`--native-task-dir`；v1 不适用于 Skill A+B。事后检查器是 `check_native_positive_evidence.py`。 |
 | YAML 变更导致 Gate 摘要不匹配 | 立即停止，交回上游重新确认、固定来源并 Review。 |
 | 只要静态检查 | 使用 `--static-only`；结果只能是 `PARTIAL_STATIC_ONLY`，不能表示代码集成完成。 |
+| 已有路由报告需要解读 | 先读取 `integration-route.json` 的 `status`、`blockers`、`commands` 和 `phaseAction`；逐条保留 blocker，不把 `PASSED`、fixture 或 `static-only` 升格为 native 或产品通过。 |
 
 ## P0 执行规则
 
 0. 先运行 `python3 -m unittest discover -s tests`。环境、依赖或仓库状态异常时先处理该问题，不进入 Maven 或 Provider 阶段。
-1. 阅读 `README.md`、`docs/gate-contract.md`，确认 DEC checkout、Java 21、Python 3.9+、测试 MySQL 和输出目录；输出目录必须在 DEC checkout 外。
+1. 从本集成仓库根目录运行命令（或将脚本和输入改为绝对路径）；先阅读 `README.md`、`docs/gate-contract.md`，确认 DEC checkout、Java 21、Python 3.9+、测试 MySQL 和输出目录。输出目录必须在 DEC checkout 外，不能把相对路径解析到 Provider 根目录。
+   MySQL 只在实际运行 DEC 集成测试或测试包装器时是硬前提；单元测试、静态检查和 `--static-only` 不需要 MySQL。数据库不可用时保留真实的 `BLOCKED` 或 `PARTIAL_STATIC_ONLY`，不要把环境缺失改写为通过。
 2. 固定 Provider 链是 `dec-design` → `dec-java-lite` → `dec-implementation`。正式 native 交接必须来自 common-develop-opt 的真实 `wk start/begin/progress`、独立 Review 和 `long_task.py finalize-phase`。适配器只读调用 `long_task.py validate` 与 `task-events`，核对最近一次 `STAGE_OUTCOME_FINALIZED` 事件中的 `design/PASSED` StageOutcome、Revision、producer、Evidence 和后续失效事件。
 3. 当前双源路径使用以下组合：
 
