@@ -1,14 +1,58 @@
-> **当前治理范围（2026-10-25）**：按用户明确的 Skill 项目目标，[P0 A+B 必做 / C 可选 / D 独立验收矩阵](docs/P0-skill-scope-governance-20261025.md) 为最新产品 P0 范围。原生 Standard Task 的实际强制 Gate 不因此豁免。下文早期“完整软件 E2E 才算 Skill P0 完成”陈述保留作历史基线，已由当前范围决议取代；有关独立软件 E2E 见 [Issue #2](https://github.com/szlwin/common-develop-dec-integration/issues/2)。**P0 仍 BLOCKED。**
+> **当前状态（2026-11-11）**：本地原生任务 `FEATURE-DESC-2BBDB1275425` 已 `COMPLETED`，正式 checkpoint 为 `d461c50a5bbe49af6b154add17f5fdbdb0a989fd`。**项目 P0 仍 BLOCKED**：当前 Skill Design 的 Revision 与 Scope Evidence 不符合双源入口契约，且未找到独立 DEC Design 批准、双源 Binding 或真实双源成功运行。两份独立补充 Task 的需求确认已完成；用户批准的四处追踪引用修复已执行，需求分析 R02 已通过四类独立审核、关闭 P1 并 finalized，模型引用已按本次授权登记；业务模型 R01 已通过四类独立审核并 finalized，两任务均推进 Design。Skill 原冻结来源实为 13 行索引；用户已授权来源纠正，完整 R06 Evidence 成员已写入并保留旧索引，Skill requirement_confirmation 已正式重开为 Iteration 003，REQCONF-SKILL-CONTENT-R03 已发布，待独立 RequirementAnalysis Review。见[完整来源纠正方案](docs/reviews/P0-SKILL-FULL-SOURCE-CORRECTION-20261111.md)。详见[已执行的影响引用修复](docs/reviews/P0-CONTENT-APPROVAL-TRACE-REPAIR-20261110.md)与[已执行的两处模型引用登记](docs/reviews/P0-CONTENT-BUSINESS-MODEL-TRACE-REPAIR-20261111.md)。60 个适配器测试通过；历史 DEC fixture 证据通过检查。详见[本次验收对账](docs/reviews/P0-ACCEPTANCE-RECONCILIATION-20261110.md)和[当前验收矩阵](docs/P0-acceptance.md#current-acceptance-20261110)。
+>
+> **治理范围**：[P0 A+B 必做 / C 可选 / D 独立验收矩阵](docs/P0-skill-scope-governance-20261025.md) 继续适用。原生 Standard Task 的实际强制 Gate 不因此豁免。下文早期“完整软件 E2E 才算 Skill P0 完成”陈述保留作历史基线，已由当前范围决议取代；有关独立软件 E2E 见 [Issue #2](https://github.com/szlwin/common-develop-dec-integration/issues/2)。
 
 # common-develop-dec-integration — P0
 
-Integrates **common-develop-opt (external workflow owner)** with three **fixed, independently usable DEC providers**. This repository is an *adapter*, not a fork of either upstream Skill, and does not implement a generic P1 capability registry.
+Integrates **common-develop-opt**, **dec-design**, and **dec-implementation** as three fixed, independently usable Providers. This repository is the independent integration Skill: it owns routing and evidence boundaries, but does not fork or replace any upstream lifecycle, DEC rule, Runtime, or Binding contract.
 
 - `dec-design` validates canonical YAML, checks deterministic XML conversion and regenerates HTML.
 - `dec-java-lite` builds Runtime, inspects YAML, generates Java to an isolated output directory, and tests the generated project.
 - `dec-implementation` checks real Design ID bindings, runs the existing Demo test-evidence wrapper, validates evidence, and evaluates `--require-ready` separately.
 
-**Safety and provenance:** The Gitee-hosted `common-develop-opt` workflow cannot currently be invoked through a documented native CLI/export contract in this repository. The adapter **does not** assert that its lifecycle, independent reviews or approvals ran. A provided external Gate snapshot is strictly checked against the current DEC design digest; an explicit **synthetic fixture** exists only for demonstrating DEC integration. The P0 report sets `nativeWorkflowExecutionVerified: false` unless the real native CLI and finalized design event are validated. A JSON snapshot is not a cryptographic attestation: the originating workflow must validate its own Agent roles, Review independence, Gate and revision before exporting it. Upstream Gitee connectivity/current schema needs separate end-to-end verification.
+## Agent development handoff
+
+For actual development, start with [the development handoff guide](docs/development-handoff.md). `scripts/development_handoff.py` prepares stage-specific Agent instructions for requirements, DEC design, implementation, testing and Binding verification, including upstream resources, explicit write scope, command argv, verification and next-stage prerequisites. The Agent then performs the actual work. Native phase/role checks preserve required planning, TDD and independent Review steps; implementation requires a genuinely approved current YAML revision.
+
+The generated `development-handoff.json` / `.md` report `READY` or `BLOCKED`. Preparation runs read-only native queries and Provider validations; it does not execute project tests, edit YAML/code or advance the lifecycle. Tests run when the Agent executes the generated official test-wrapper command. A ready work package is not evidence of completed implementation or native acceptance.
+
+## Independent provider routing (existing artifacts)
+
+The integration layer can be developed and tested without running `common-develop-opt` as its own development workflow. Use the fixed router when a task must cross the three Provider boundaries:
+
+```bash
+# Validate a native workflow handoff (read-only)
+python3 scripts/integration_router.py \
+  --stage workflow \
+  --opt-root /absolute/path/to/common-develop-opt \
+  --task-dir /absolute/path/to/native/task \
+  --output /absolute/path/to/router-output
+
+# Validate DEC design and optionally render HTML
+python3 scripts/integration_router.py \
+  --stage design \
+  --dec-root /absolute/path/to/doc-eq-code-Dgremlin-skills \
+  --design /absolute/path/to/canonical-yaml-or-directory \
+  --render-html \
+  --output /absolute/path/to/router-output
+
+# Validate implementation Binding against approved DEC YAML
+python3 scripts/integration_router.py \
+  --stage implementation \
+  --opt-root /absolute/path/to/common-develop-opt \
+  --task-dir /absolute/path/to/native-dec-design-task \
+  --dec-root /absolute/path/to/doc-eq-code-Dgremlin-skills \
+  --design /absolute/path/to/approved-canonical-yaml \
+  --design-approval /absolute/path/to/external-design-approval.json \
+  --binding /absolute/path/to/implementation-binding.yaml \
+  --project-root /absolute/path/to/implementation-project \
+  --require-complete \
+  --output /absolute/path/to/router-output
+```
+
+The router writes `integration-route.json`, records bounded command evidence, and fails closed on missing Provider inputs or non-zero Provider commands. See [the router contract](docs/integration-router-contract.md).
+
+**Provenance:** The official `common-develop-opt` CLI validates the completed local Skill A+B task and its finalized Design outcome. That outcome is not yet consumable by the dual-source entrypoint: its Revision is a descriptive label and its Design Evidence is a BUNDLE rather than the required reviewed Scope SNAPSHOT. A separate approved DEC task and dual-source Binding were not found in the inspected local inputs. The adapter checks native CLI results, source digests and Artifact lineage before accepting a handoff. Fixture evidence remains DEC-side verification; native role authorization and Reviewer independence remain upstream responsibilities. See the [current audit](docs/reviews/P0-ACCEPTANCE-RECONCILIATION-20261110.md) for the exact evidence and remaining prerequisites.
 
 ## Local quick start
 
@@ -91,14 +135,14 @@ The complete standalone [upstream regression workflow](.github/workflows/p0-upst
 The [P0 native review candidate workflow](.github/workflows/p0-review-candidate.yml) checks and exports a stable digest of the pinned upstream DEC canonical YAML, including individual file hashes and an explicit `AWAITING_INDEPENDENT_NATIVE_REVIEW` status. [Successful candidate generation #39147972411](https://github.com/szlwin/common-develop-dec-integration/actions/runs/39147972411) is **not** a substitute for the independent original `common-develop-opt` Design Review. See [review scope](docs/P0-native-design-review.md) and [open P0 completion blocker #1](https://github.com/szlwin/common-develop-dec-integration/issues/1). Only an actual approved native StageOutcome and later phase proof can close P0.
 
 
-### Native requirement confirmation progressed to independent Review
+### Historical requirement confirmation handoff (2026-10-19)
 
-The authentic Gitee `common-develop-opt` RequirementConfirmationAgent created a real task plan, completed its Owner Attempt with immutable requirement snapshot and command Evidence, and successfully **published** the current requirement confirmation Artifact. Its six manual Review assertions are still PENDING. Native `wk next` requires `RequirementAnalysisAgent` in a separate isolated Reviewer session, so the integration **does not** claim a finalized PASSED StageOutcome. See [handoff guide](docs/P0-requirement-review-handoff.md) and [acceptance ledger](docs/P0-acceptance.md).
+At this historical handoff, the authentic Gitee `common-develop-opt` RequirementConfirmationAgent had published a requirement Artifact and its six manual Review assertions were PENDING. The handoff required an isolated `RequirementAnalysisAgent` session. See the original [handoff guide](docs/P0-requirement-review-handoff.md); the current local task and its finalized outcomes are recorded in the [2026-11-10 audit](docs/reviews/P0-ACCEPTANCE-RECONCILIATION-20261110.md).
 
 
-### Skill A+B P0: separate Skill / DEC Design sources (2026-10-25)
+### Historical Skill A+B bootstrap: separate Design sources (2026-10-25)
 
-The current native Skill A+B target is FEATURE-DESC-2AD10B7DBDCA. Its requirement confirmation R01 is **Owner PASSED / PUBLISHED**, awaiting genuine isolated RequirementAnalysisAgent review; it is not an approved design. To prevent Skill architecture review from masquerading as DEC YAML review, [the dual-source contract](docs/dual-source-design-binding.md) requires independent native Design StageOutcomes and scope evidence for both source trees. The read-only checker is scripts/check_dual_source_binding.py. Legacy single-source DEC-only native-positive intentionally rejects the new Skill task until the reviewed v2 consumer is implemented. [Execution/handoff report](docs/reviews/P0-SKILL-AB-R01-FOUR-STEP-EXECUTION-20261025.md).
+The historical Skill A+B bootstrap target was FEATURE-DESC-2AD10B7DBDCA. Its R01 requirement Artifact was **Owner PASSED / PUBLISHED**, awaiting isolated Review. The [dual-source contract](docs/dual-source-design-binding.md) established independent native Design StageOutcomes and scope evidence for Skill and DEC. The v2 consumer was subsequently implemented; the current local target is `FEATURE-DESC-2BBDB1275425`. See the original [execution/handoff report](docs/reviews/P0-SKILL-AB-R01-FOUR-STEP-EXECUTION-20261025.md) and the [current acceptance audit](docs/reviews/P0-ACCEPTANCE-RECONCILIATION-20261110.md).
 
 
 ### 2026-10-25 R01 evidence recheck and dual-source Runner

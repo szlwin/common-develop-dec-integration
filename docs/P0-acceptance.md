@@ -1,4 +1,33 @@
-# P0 acceptance ledger — 2026-10-18
+# P0 acceptance ledger
+
+<a id="current-acceptance-20261110"></a>
+
+## 2026-11-11 — current project acceptance
+
+**P0 overall: BLOCKED. Local native task: COMPLETED.** The local task's completion, document archive and formal checkpoint are verified. The current dual-source native-positive prerequisites remain unsatisfied. This matrix supersedes the current-status wording in the dated historical entries below; the original A+B required / C optional / D independent scope still applies.
+
+| Acceptance item | Verified result / remaining gap |
+| --- | --- |
+| Local Skill A+B task `FEATURE-DESC-2BBDB1275425` | Official installed and pinned native validators return `PASSED / COMPLETED`; no open issues or warnings. |
+| Native Skill Design | Finalized `design/PASSED`, event `TE-000250`, outcome `SO-FEATURE-DESC-2BBDB1275425-DESIGN-I006`. Revision `DESIGN-SKILL-AB-R06@bm-p0-dual-source` is not the `sha256:<source digest>` required by the adapter. |
+| Skill reviewed Scope Evidence | Finalized outcome binds `EVD-000061` (Design BUNDLE) and `EVD-000063` (command). Neither is the required `design_ref / SNAPSHOT` JSON Scope Manifest. |
+| Independent DEC Design approval | No finalized DEC Design approval was found in the inspected local task directories. A second approved task is still required. |
+| Supplementary source approval tasks | Skill `FEATURE-DESC-0E1A457FD3F8` and DEC `FEATURE-DESC-C3507DA12485` each finalized requirement confirmation after an isolated five-criterion Review (`REV-000001` in each task). The four explicitly authorized impact-reference updates were applied. Both requirement-analysis R02 artifacts are finalized after four isolated Reviews each (Impact REV-000003, BusinessModel REV-000004, TestDesign REV-000005, CrossModule REV-000006). Each P1 ISSUE-MR-0001 is CLOSED. The [two-array model reference repair](reviews/P0-CONTENT-BUSINESS-MODEL-TRACE-REPAIR-20261111.md) was explicitly authorized and applied. Both business-model R01 artifacts passed four isolated Reviews each (TestDesign REV-000007, BusinessModel REV-000008, Impact REV-000009, CrossModule REV-000010) and finalized: Skill TE-000059 / SO-FEATURE-DESC-0E1A457FD3F8-BUSINESS_MODEL-I003; DEC TE-000052 / SO-FEATURE-DESC-C3507DA12485-BUSINESS_MODEL-I002. Both tasks advanced to design; native validate returns PASSED / PARTIAL, with zero errors, warnings or open issues. DEC Design 当前已形成 `sha256:a6961def87860d3cc1a7ecd1c67595b857b664b7077dc527207d9556610e1660` 候选并完成结构校验，已登记 `design_ref / SNAPSHOT` Evidence，五类原生独立 Review 正在执行；Skill Design 仍受来源边界决定阻断。See the [scoped repair record](reviews/P0-CONTENT-APPROVAL-TRACE-REPAIR-20261110.md). |
+| Skill complete source boundary | Current frozen source is a 13-line index (SHA 2ba419…1139), not complete technical design. Original R06 BUNDLE contains the complete 48,499-byte member (SHA c695ad…d057), despite its internal R05 title. The exact-byte candidate and [source correction / upstream reopen proposal](reviews/P0-SKILL-FULL-SOURCE-CORRECTION-20261111.md) have passed an isolated proposal audit; no frozen source or confirmed boundary has been changed. |
+| Dual-source Binding and DEC Gate | No usable candidate was found in the inspected local runtime inputs. |
+| Real two-source Provider / Java / JUnit / Binding run | `NOT RUN — BLOCKED BY PREREQUISITES`. No positive run was substituted with a fixture. |
+| Historical DEC fixture evidence | Both `.p0/self-orchestrated-output` and `.p0/dec-full-fixture-output` pass `check_p0_evidence.py`: 11 command records and five Artifact types each. The v2 checker rejects both with `v2 two-native-source Runner result missing`. This audit did not rerun those Providers. |
+| Adapter regression | `python3 -m unittest discover -s tests`: 60 tests, `OK`, rerun during this audit. |
+| Native task archive and local checkpoint | Archive `26cd39f73b2474785045f55585c6104dafb11578c51623ae6cb64861ec8fe867` exists locally; archive status lists the applied Flow changeset. Checkpoint `CP-V_P0-FEATURE-DESC-2BBDB1275425-COMPLETION-VERIFICATION-006` resolves uniquely to `d461c50a5bbe49af6b154add17f5fdbdb0a989fd`. |
+| Product Release D | `productReleaseReady=false` in checked DEC evidence; no release authorization. |
+
+Next acceptance work is to obtain adapter-compatible, independently reviewed Skill and DEC Design inputs, then run the v2 preflight, full fixed Provider chain and v2 evidence checker. Assigning a new SHA label to an existing Gate cannot amend an already finalized native approval. Native Design changes require the official lifecycle and new Review; reopen may invalidate downstream outcomes and requires corresponding revalidation.
+
+See [the detailed reconciliation and replay commands](reviews/P0-ACCEPTANCE-RECONCILIATION-20261110.md). This is a project acceptance audit; the completed native task's stored state was not changed by it.
+
+## Historical ledger — 2026-10-18 through 2026-10-25
+
+The following entries preserve the evidence and decisions available on their respective dates. Their descriptions of pending tasks and missing first-stage Review are historical.
 
 ## Audit and corrections
 

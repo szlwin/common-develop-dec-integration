@@ -104,10 +104,19 @@ def interpret_native_evidence(validation: Dict[str, Any],
     }
 
 
-def require_native_dec_review_scope(task_dir: Path, gate: dict, native: dict) -> str:
-    """A v1 handoff needs an actual DEC YAML design scope, not a Skill approval."""
+def require_native_dec_review_scope(task_dir: Path, gate: dict, native: dict,
+                                   expected_digest: Optional[str] = None) -> str:
+    """Require DEC YAML scope; router digests may name a non-Demo source tree.
+
+    The default preserves the legacy v1 Gate's fixed Demo binding.
+    """
     import hashlib
-    digest = verify_content_bound_revision(gate)
+    digest = verify_content_bound_revision(gate) if expected_digest is None else expected_digest
+    if expected_digest is not None:
+        import re
+        if (not isinstance(digest, str) or not re.fullmatch(r"[a-f0-9]{64}", digest)
+                or gate.get("revision") != "sha256:" + digest):
+            raise ValueError("native design revision not content-bound to current design")
     task = task_dir.resolve(strict=True)
     registry = task / "evidence" / "registry.jsonl"
     if not registry.is_file() or registry.is_symlink():
