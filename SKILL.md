@@ -1,6 +1,6 @@
 ---
 name: common-develop-dec-integration
-description: 将 common-develop-opt、dec-design 与 dec-implementation 结合，指导 Agent 从需求进入 DEC 设计、获批 YAML 的代码实现、测试和 Binding 验证，并支持只读路由校验及 P0 集成验证。
+description: 当用户要求开发业务需求（requirements、design、implementation、testing、binding 五阶段交接）、生成或消费 Agent 工作包（scripts/development_handoff.py）、运行 common-develop-opt、dec-design 与 dec-implementation 的只读路由校验（scripts/integration_router.py），或执行 common-develop 与 DEC 的 P0 集成验收时使用；不代行 common-develop-opt 原生 Review、不替代 DEC 规范、不做通用 Provider 注册。
 ---
 
 # common-develop-dec-integration

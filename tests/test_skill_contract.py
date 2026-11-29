@@ -31,6 +31,22 @@ def cli_options(script: str) -> set[str]:
 
 
 class SkillContractTests(unittest.TestCase):
+    def test_description_matches_skill_discovery_scope(self):
+        text = SKILL.read_text(encoding="utf-8")
+        self.assertTrue(text.startswith("---\n"))
+        frontmatter = text.split("\n---\n", 1)[0]
+        match = re.search(r"(?m)^description:\s*(.+)$", frontmatter)
+        self.assertIsNotNone(match)
+        description = match.group(1)
+        for phrase in (
+            "requirements", "design", "implementation", "testing", "binding",
+            "scripts/development_handoff.py", "scripts/integration_router.py",
+            "common-develop-opt", "dec-design", "dec-implementation", "P0",
+            "不代行", "Review", "Provider",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, description)
+
     def test_documented_provider_commands_and_flags_match_cli(self):
         skill = SKILL.read_text(encoding="utf-8")
         contracts = {
