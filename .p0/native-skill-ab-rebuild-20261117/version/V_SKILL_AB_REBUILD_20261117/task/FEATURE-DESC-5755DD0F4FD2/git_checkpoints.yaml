@@ -1,0 +1,20 @@
+schema_version: 2
+target_id: "FEATURE-DESC-5755DD0F4FD2"
+version: "V_SKILL_AB_REBUILD_20261117"
+checkpoints:
+  -
+    checkpoint_id: "CP-V_SKILL_AB_REBUILD_20261117-FEATURE-DESC-5755DD0F4FD2-COMPLETION-VERIFICATION-003"
+    phase: "completion_verification"
+    iteration_id: "ITER-FEATURE-DESC-5755DD0F4FD2-COMPLETION-VERIFICATION-003"
+    iteration_no: 3
+    stage_revision: "sha256:dbb3ec619f87be1772b8ff315df70f8e5d783aba4a35687d51f94c381039a9ff"
+    stage_outcome_ref: "SO-FEATURE-DESC-5755DD0F4FD2-COMPLETION_VERIFICATION-I003"
+    branch: "codex/archive-p0-checkpoint"
+    base_commit: "5d9b5d48841c9fec9e926375dc465d558d82772a"
+    changed_paths:
+      - ".p0/native-skill-ab-rebuild-20261117/version/V_SKILL_AB_REBUILD_20261117/task/FEATURE-DESC-5755DD0F4FD2/git_checkpoints.yaml"
+    content_digest: "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    commit_title: "chore(verification): complete FEATURE-DESC-5755… completion verification"
+    created_by_agent: "ProjectManagerAgent"
+    created_at: "2026-11-29T23:43:22Z"
+    supersedes_checkpoint_id: ""
