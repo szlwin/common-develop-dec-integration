@@ -10,3 +10,9 @@ __pycache__/
 !.p0/native-doc-pm/version/V_P0/task/FEATURE-DESC-2BBDB1275425/git_checkpoints.yaml
 target/
 .DS_Store
+!.p0/native-skill-ab-rebuild-20261117/
+!.p0/native-skill-ab-rebuild-20261117/version/
+!.p0/native-skill-ab-rebuild-20261117/version/V_SKILL_AB_REBUILD_20261117/
+!.p0/native-skill-ab-rebuild-20261117/version/V_SKILL_AB_REBUILD_20261117/task/
+!.p0/native-skill-ab-rebuild-20261117/version/V_SKILL_AB_REBUILD_20261117/task/FEATURE-DESC-5755DD0F4FD2/
+!.p0/native-skill-ab-rebuild-20261117/version/V_SKILL_AB_REBUILD_20261117/task/FEATURE-DESC-5755DD0F4FD2/git_checkpoints.yaml
